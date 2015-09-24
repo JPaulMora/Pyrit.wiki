@@ -39,7 +39,7 @@ You may use an archive manager for easier unpacking.
 
 Continue with the compiling as explained below.
 
-### Adventurous: Source-code from svn-trunk ###
+### Adventurous: Source-code from git ###
 
 You need to install _git_ before you can use Pyrit's repository; most Linux distributions provide a package for that. Do the initial clone from git like this:
 ```
