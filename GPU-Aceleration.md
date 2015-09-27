@@ -12,9 +12,9 @@ sudo python setup.py install
 
 Executing _'pyrit list\_cores'_ should list your GPUs. Please see [the troubleshooting-wiki](https://github.com/JPaulMora/Pyrit/wiki/Troubleshooting) if it doesn't work.
 
-####_Note:_#### Pyrit CUDA is currently not supported in Mac OS X as the CUDA toolkit doesn't support Apple's `clang` v7, consider using OpenCL.
+####_Note:_ #### Pyrit CUDA is currently not supported in Mac OS X as the CUDA toolkit doesn't support Apple's `clang` v7, consider using OpenCL.
 
-#### ... support for OpenCL ####
+# OpenCL #
 
 OpenCL is currently supported by Nvidia (_GeForce_ GPUs), AMD (_ATI Radeon_ GPUs and SSE3-capable CPUs) and IBM (_CELL B.E._ CPUs). You can get a copy of the SDKs that are required to build CPyrit-OpenCL from the following sites (registration required):
 
