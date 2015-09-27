@@ -229,37 +229,4 @@ Again, the password protecting the network has been revealed.
 
 While our example uses an extremely small wordlist and the performance-numbers are thereby not very reliable, attacking a handshake from a database of pre-computed _Pairwise Master Keys_ will usually crunch through more than one million passwords per second. You can also run a database-attack against the second capture file _'wpa2psk-linksys.dump.gz'_, which will also take use of the pre-computed _Pairwise Master Keys_.
 
-
-## Scaling up: Using a SQL-database as storage ##
-
-Using a SQL-database instead of the filesystem will give you some benefits:
-
-  * Real ACID-compliance, backup- and load-balancing-features.
-  * Multiple Pyrit-clients can operate on the same database at the same time over the network.
-  * Meta- and binary-data are (possibly) stored independent of each other, making the database easier to query and operate on.
-
-Pyrit uses [SQLAlchemy](http://www.sqlalchemy.org/) and can therefor use all kinds of SQL-databases for it's internal storage mechanism: [SQLite](http://www.sqlite.org/) has all the benefits described above (except the network-functionality), [MySQL](http://dev.mysql.com/) and [PostgreSQL](http://www.postgresql.org/) require some setup but provide more features and better scaling. Please refer to [SQLAlchemy](http://www.sqlalchemy.org/)'s documentation for more details about supported databases.
-
-Using a database as storage is extremely easy - all you got to do is to provide an alternative _connection-string_ instead of _'file://'_ that Pyrit uses by default (please refer to the [Wiki](https://github.com/JPaulMora/Pyrit/wiki) for details about the connection-string). In the following example, we use a SQLite-database stored in the single file _'mydb.db'_:
-
-```
-pyrit -u sqlite:///mydb.db -i dict.gz import_passwords
-```
-
-**Please note** that we do not have to care about creating the database (in the case of SQLite) or any tables within it. Pyrit will take care of this. You should get an output very similar to this:
-```
-Pyrit 0.3.0 (C) 2008-2010 Lukas Lueg http://pyrit.googlecode.com
-This code is distributed under the GNU General Public License v3+
-
-Connecting to storage at 'sqlite:///mydb.db'...  connected.
-10202 lines read. Flushing buffers... 
-All done.
-```
-
-Setting up a MySQL- or PostreSQL-server is beyond the scope of this tutorial. However, after setting up the database-server, creating a (empty) database and providing the necessary credentials, the required steps in Pyrit are the same as above. For example, to use the (already created) database _'pyrit'_ on a PostgreSQL-server at 192.168.0.7 with user _'pyrit'_ and no password, your commandline would look something like this:
-
-```
-pyrit -u postgres://pyrit:@192.168.0.7/pyrit -e linksys create_essid
-```
-
-To make life a little easier, you can save the default connection-string in Pyrit's configuration-file at _'~/.pyrit/config'_. Change the value of the key _default\_storage_ to a new connection-string and you won't have to supply it every single time.
+If you would like to use a SQL database for Pyrit storage you may want to read the [Database Setup](https://github.com/JPaulMora/Pyrit/wiki/Database-Setup) tutorial.
