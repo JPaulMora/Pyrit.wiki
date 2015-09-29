@@ -12,14 +12,7 @@ Using a database as storage is extremely easy - all you got to do is to provide 
 
 Before using any of these methods you may want to install pip for dependency resolution. 
 
-`sudo apt-get install python-pip` Would do for Ubuntu, and 
-
-
-```
-sudo easy_install pip 
-
-``` 
-
+`sudo apt-get install python-pip` would do for Ubuntu, and `sudo easy_install pip`
 for Mac OSX, note you must have [Brew](brew.sh) and [Xcode Tools](http://railsapps.github.io/xcode-command-line-tools.html) installed.
 
 
