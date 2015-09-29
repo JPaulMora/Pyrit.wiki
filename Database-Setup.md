@@ -15,7 +15,12 @@ Before using any of these methods you may want to install pip for dependency res
 `sudo apt-get install python-pip` Would do for Ubuntu, and 
 
 
-`easy_install pip` for Mac OSX, note you must have [Brew](brew.sh) and [Xcode Tools](http://railsapps.github.io/xcode-command-line-tools.html) installed.
+```
+sudo easy_install pip 
+
+``` 
+
+for Mac OSX, note you must have [Brew](brew.sh) and [Xcode Tools](http://railsapps.github.io/xcode-command-line-tools.html) installed.
 
 
 ##SQLite##
@@ -43,9 +48,10 @@ If you plan to use PostgreSQL, there are some dependencies you must install firs
 sudo apt-get build-dep python-psycopg2 
 sudo pip install psycopg2
 ```
-or just 
+or on OSX:
 ```
-pip install psycopg2
+brew install postgresql
+sudo pip install psycopg2 sqlalchemy
 ```
 
 Setting up a MySQL- or PostreSQL-server is beyond the scope of this tutorial. However, after setting up the database-server, creating a (empty) database and providing the necessary credentials, the required steps in Pyrit are the same as above. 
