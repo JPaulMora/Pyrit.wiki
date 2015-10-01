@@ -17,25 +17,23 @@ People with GPUs from ATI are supported through [AMD's OpenCL-implementation](ht
 
 Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for [Python](http://www.python.org) (e.g. _python-devel_), [OpenSSL](http://www.openssl.org/) (e.g. _openssl-devel_ or _libssl-dev_) and [Zlib](http://zlib.net/) (e.g. _zlib-devel_). You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
 
-From time to time Pyrit get's packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Download](http://code.google.com/p/pyrit/downloads/list) area.
+From time to time Pyrit get's packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Latest Release](https://github.com/JPaulMora/Pyrit/releases).
+
 The more adventurous among you may instead want to try the latest source-code in Pyrit's repository. The code in [The Main page](https://github.com/JPaulMora/Pyrit/) may include more features and provide better performance but also may cause random problems or even not compile at all. Use the fixed packages when in doubt.
 
 ### Stable: Source-code from fixed packages ###
 
 Download the source-code package for Pyrit, it includes the (optional) extension modules.
 
-  * Pyrit (required): [Version 0.4.0](https://github.com/JPaulMora/Pyrit/releases)
+  * Pyrit (required): [Latest Version](https://github.com/JPaulMora/Pyrit/releases)
   * CPyrit-CUDA (optional, for Nvidia-hardware)
   * CPyrit-OpenCL (optional, for compatible hardware)
 Now unpack the source-code into a new directory like this:
 ```
-unzip Pyrit-0.4.0.zip
-cd Pyrit-0.4.0
-tar xf pyrit-0.4.0.tar.gz
-tar xf cpyrit-cuda-0.4.0.tar.gz
-
-You may use an archive manager for easier unpacking. 
+unzip Pyrit-v0.X.0.zip
+cd Pyrit-0.X.0
 ```
+You may use an archive manager for easier unpacking. 
 
 Continue with the compiling as explained below.
 
@@ -55,7 +53,8 @@ This will create a new directory called _'Pyrit'_ that holds all of Pyrit's late
 Switch to the main module's directory which should be 'Pyrit-0.4.0' (if you used a source-code package) or 'Pyrit' (if you're on git). We use Python's _distutils_ to compile and install the code:
 
 ```
-cd pyrit-0.4.0
+cd Pyrit
+python setup.py clean
 python setup.py build
 ```
 
@@ -71,4 +70,4 @@ For instructions on how to install CUDA or OpenCL add-ons please refer to [this]
 
 # Using binary packages #
 
-Binary packages are not directly supported. The [Pentoo-](http://www.pentoo.ch/), [Kali Linux](https://www.kali.org/) and [Ubuntu 14.04 LTS](http://www.ubuntu.com/) include Pyrit as pre-build packages.
+Binary packages are not directly supported, and don't provide the GPU acceleration modules. The [Pentoo-](http://www.pentoo.ch/), [Kali Linux](https://www.kali.org/) include Pyrit as pre-built packages, finally  [Ubuntu 14.04 LTS](http://www.ubuntu.com/) lets you `apt-get install pyrit`.
