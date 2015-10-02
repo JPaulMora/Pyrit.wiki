@@ -13,17 +13,10 @@ echo 0 > /selinux/enforce
 The error was fixed in version '0.2.4 [r152](https://code.google.com/p/pyrit/source/detail?r=152)'.
 
 
-### Using CPyrit-CUDA with CUDA 2.2 causes the error message '_Failed to load CUDA-core (CUDA\_ERROR\_INVALID\_IMAGE)_' ###
-
-This error was fixed in version '0.2.3'. You either have to update to '0.2.3' or downgrade to CUDA 2.1.
-
-### Using CPyrit-CUDA with CUDA 3.0 causes the error message '_SystemError: CUDA\_ERROR\_INVALID\_IMAGE_' ###
-
-Please use the GPU-drivers that come with CUDA 3.0 at http://www.nvidia.com/object/cuda_get.html
 
 ### Pyrit no longer uses all CPUs after installing a GPU-driven extension-module ###
 
-This behaviour is intended. Pyrit keeps one CPU free for scheduling work with every GPU it uses.
+Please update to version 0.5.0+, as it provides extra CPU/GPU management options. 
 
 ### GPU performance is reduced on system with Hyper Threading ###
 
@@ -68,7 +61,7 @@ There is no output at all if the module was loaded successfully. Some of the err
 
 > The CUDA-driver has loaded but failed to initialize or reports that none of your GPUs is compatible. Take a look at [this page](http://www.nvidia.com/object/cuda_learn_products.html) to find out if your GPU is supported. You may need to update your drivers.
 
-### Xorg becomes slow and unresponsive when using Pyrit on the GPU ###
+### Xorg/Screen becomes slow and unresponsive when using Pyrit on the GPU ###
 
 O rly ?
 
@@ -80,5 +73,24 @@ Pyrit ignores passwords that have less than 8 or more than 63 characters as thos
 
 Pyrit uses [zlib](http://www.zlib.net)-compression to store the passwords.
 
+
+### Getting errors after setting up database ###
+
+SQLalchemy is not installed:
+```
+Connecting to storage at 'sqlite:///mydb.db'...  Traceback (most recent call 
+last):
+  File "/usr/local/bin/pyrit", line 6, in <module>
+    pyrit_cli.Pyrit_CLI().initFromArgv()
+  File "/usr/local/lib/python2.7/dist-packages/pyrit_cli.py", line 116, in initFromArgv
+    options['storage'] = self._getStorage(storage_url)
+  File "/usr/local/lib/python2.7/dist-packages/pyrit_cli.py", line 231, in _getStorage
+    storage = cpyrit.storage.getStorage(url)
+  File "/usr/local/lib/python2.7/dist-packages/cpyrit/storage.py", line 132, in getStorage
+    raise util.SqlalchemyImportError("SQLAlchemy seems to be " \
+cpyrit.util.SqlalchemyImportError: SQLAlchemy seems to be unavailable.
+```
+
+
 ### There is another problem with Pyrit ###
-Submit an [Issue](https://github.com/JPaulMora/Pyrit/issues) or write an e-mail to lukas.lueg@gmail.com
+Submit an [Issue](https://github.com/JPaulMora/Pyrit/issues).
