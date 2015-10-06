@@ -120,6 +120,12 @@ Pyrit recognizes the following options:
      Add new ESSIDs to the database. A single ESSID may be given by the option **-e**. Multiple ESSIDs can be created by supplying a file (one per line) via the option **-i**. Re-creating an existing ESSID does not result in an error. For example:
          `pyrit -e NETGEAR create_essid`
 
+     **_Tip:_** If you want to add names with spaces or apostrophes (') you must escape them like so:
+
+```
+pyrit -e Alfred\'s create_essid or  pyrit -e NET\ GEAR create_essid
+```
+
 
   * **delete\_essid**
 
