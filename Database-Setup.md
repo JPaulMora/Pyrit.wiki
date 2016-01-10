@@ -13,7 +13,7 @@ Using a database as storage is extremely easy - all you got to do is to provide 
 Before using any of these methods you may want to install pip for dependency resolution. 
 
 `sudo apt-get install python-pip` would do for Ubuntu, and `sudo easy_install pip`
-for Mac OSX, note you must have [Brew](brew.sh) and [Xcode Tools](http://railsapps.github.io/xcode-command-line-tools.html) installed.
+for Mac OSX, note you must have [Brew](brew.sh) and **Xcode Tools** installed (just do `xcode-select --install` in Terminal and follow the prompts). 
 
 
 ##SQLite##
@@ -53,10 +53,10 @@ the basic syntax for connecting is:
 
 pyrit -u `storage-type`://`user`:`password`@`server`/`DB-name`  followed by the usual pyrit commands.
 
-For example, to use the (already created) database _'pyrit'_ on a PostgreSQL-server at 192.168.0.7 with user _'pyrit'_ and no password, your commandline would look something like this:
+For example, to use the (already created) database _'pyrit'_ on a PostgreSQL-server at 192.168.0.7 with user _'pyrituser'_ and no password, your commandline would look something like this:
 
 ```
-pyrit -u postgres://pyrit:@192.168.0.7/pyrit -e linksys create_essid
+pyrit -u postgres://pyrituser:@192.168.0.7/pyrit -e linksys create_essid
 ```
 note there is nothing after the `:` since the connection didn’t require a password, this may vary depending on your DB setup.
 
