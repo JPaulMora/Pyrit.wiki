@@ -15,7 +15,8 @@ People with GPUs from ATI are supported through [AMD's OpenCL-implementation](ht
 
 # Compiling from sources #
 
-Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for [Python](http://www.python.org) (e.g. _python-devel_), [OpenSSL](http://www.openssl.org/) (e.g. _openssl-devel_ or _libssl-dev_) and [Zlib](http://zlib.net/) (e.g. _zlib-devel_). You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
+Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for [Python](http://www.python.org)
+e.g. _python-devel_ (CentOS/Fedora) or _python-dev_   (Ubuntu/Debian) [OpenSSL](http://www.openssl.org/) e.g. _openssl-devel_ or _libssl-dev_ (you get which one) and [Zlib](http://zlib.net/) (e.g. _zlib-devel_). You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
 
 From time to time Pyrit get's packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Latest Release](https://github.com/JPaulMora/Pyrit/releases).
 
@@ -30,8 +31,8 @@ Download the source-code package for Pyrit, it includes the (optional) extension
   * CPyrit-OpenCL (optional, for compatible hardware)
 Now unpack the source-code into a new directory like this:
 ```
-unzip Pyrit-v0.X.0.zip
-cd Pyrit-0.X.0
+unzip Pyrit-vX.zip
+cd Pyrit-X
 ```
 You may use an archive manager for easier unpacking. 
 
@@ -50,10 +51,13 @@ This will create a new directory called _'Pyrit'_ that holds all of Pyrit's late
 
 #### ... the main module ####
 
-Switch to the main module's directory which should be 'Pyrit-0.4.0' (if you used a source-code package) or 'Pyrit' (if you're on git). We use Python's _distutils_ to compile and install the code:
+Switch to the main module's directory. We need to install some python dependencies first, for which we will use the `pip` command (you can use [anaconda](http://anaconda.org) too), we use Python's _distutils_ to compile and install the code:
 
 ```
-cd Pyrit
+sudo pip install psycopg2 ##default
+conda install psycopg2    ##only if you have anaconda installed
+
+cd Pyrit                 ## Compile time!
 python setup.py clean
 python setup.py build
 ```
