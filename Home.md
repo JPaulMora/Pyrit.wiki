@@ -70,7 +70,7 @@ sudo python setup.py install
 
 You can now execute 'pyrit' from your commandline; leave the source-code's directory before doing so to prevent Python from getting confused with module-lookups.
 
-For instructions on how to install CUDA or OpenCL add-ons please refer to [this](https://github.com/JPaulMora/Pyrit/wiki/GPU-Aceleration) wiki page on the subject.
+For instructions on how to install CUDA or OpenCL add-ons please refer to [this](https://github.com/JPaulMora/Pyrit/wiki/GPU-Acceleration) wiki page on the subject.
 
 # Using binary packages #
 
