@@ -23,7 +23,9 @@ sudo python setup.py install
 
 Executing _'pyrit list\_cores'_ should list your GPUs. Please see [the troubleshooting-wiki](https://github.com/JPaulMora/Pyrit/wiki/Troubleshooting) if it doesn't work.
 
-**_Note:_** Pyrit CUDA is currently not supported in Mac OS X as the CUDA toolkit doesn't support Apple's `clang` v7, consider using OpenCL.
+**_Note:_** If you are using anacona python you may need to link CUDA libraries to the anaconda /lib directory by doing 
+
+`ln /usr/local/cuda/lib/* /Users/$USER/anaconda/lib/`
 
 ## OpenCL ##
 
