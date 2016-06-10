@@ -1,23 +1,3 @@
-### Pyrit does not use SSE2 ###
-
-The CPU-core supports SSE2 since version '0.2.3'.
-
-### '_ImportError: /usr/.../_cpyrit/_cpyrit\_cpu.so: cannot restore segment prot after reloc: Permission denied_' ###
-
-This error may happen with SSE2-support compiled in and is caused by SELinux not trusting Pyrit's library. You can follow SELinux's guidelines on fixing that for your specific system. Or you can disable SELinux for the time being by executing (as root):
-
-```
-echo 0 > /selinux/enforce
-```
-
-The error was fixed in version '0.2.4 [r152](https://code.google.com/p/pyrit/source/detail?r=152)'.
-
-
-
-### Pyrit no longer uses all CPUs after installing a GPU-driven extension-module ###
-
-Please update to version 0.5.0+, as it provides extra CPU/GPU management options. 
-
 ### GPU performance is reduced on system with Hyper Threading ###
 
 NVidia/ATI GPU driver requires at least one real core per GPU for efficient work. With HT enabled, the driver needs to fight for CPU cycles with CPU computing core. This leads to GPU starvation and decreased performance. The problem can be solved by reducing number of running CPU-cores: Open '.pyrit/config' and set 'limit\_ncpus' to the number of physical CPU-cores.
@@ -67,11 +47,11 @@ O rly ?
 
 ### Pyrit says it stored only Y passwords after trying to import a wordlist of X entries ###
 
-Pyrit ignores passwords that have less than 8 or more than 63 characters as those can't be used for WPA anyway.
+Pyrit ignores passwords that have less than 8 or more than 63 characters as those can't be used for WPA/WPA2 encryption anyway.
 
 ### The .pyrit directory has a size of only Y MBs after importing a wordlist of X GBs ###
 
-Pyrit uses [zlib](http://www.zlib.net)-compression to store the passwords.
+Pyrit uses [zlib](http://www.zlib.net)-compression to store the passwords when using file:// storage. Database storage may vary.
 
 
 ### Getting errors after setting up database ###
@@ -91,6 +71,19 @@ last):
 cpyrit.util.SqlalchemyImportError: SQLAlchemy seems to be unavailable.
 ```
 
+### Scapy 2.x is required to use Pyrit's analyze/attack functions but seems to be unavailable. ###
+
+This error happens because you forgot to install scapy, read instructions below.
+
+If you are using stock Python, you can simply run:
+OSX:
+`pip install scapy` 
+
+Linux:
+same as above or `sudo apt-get install python-scapy`
+
+Anaconda:
+`conda install --channel https://conda.anaconda.org/pdrops scapy`
 
 ### There is another problem with Pyrit ###
 Submit an [Issue](https://github.com/JPaulMora/Pyrit/issues).
