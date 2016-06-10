@@ -84,4 +84,4 @@ For instructions on how to install CUDA or OpenCL add-ons please refer to [this]
 
 ## Using binary packages ##
 
-Binary packages are not directly supported and don't provide the GPU acceleration modules, but provide an easy way of getting Pyrit into your system. The [Pentoo-](http://www.pentoo.ch/), [Kali Linux 1/2](https://www.kali.org/) include Pyrit as pre-built packages, finally  [Ubuntu 14.04 LTS](http://www.ubuntu.com/) lets you `apt-get install pyrit`.
+Binary packages are not directly supported and don't provide the GPU acceleration modules, but provide an easy way of getting Pyrit into your system. Distros like [Pentoo](http://www.pentoo.ch/), [Kali Linux 1/2](https://www.kali.org/) include Pyrit as pre-built packages, finally [Ubuntu 14.04 LTS](http://www.ubuntu.com/) lets you `apt-get install pyrit`.
