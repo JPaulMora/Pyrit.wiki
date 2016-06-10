@@ -1,6 +1,11 @@
 # Introduction #
 
-This document will guide you through your first steps with Pyrit. **Before continuing, you should have Pyrit installed and working.** See [Installation](https://github.com/JPaulMora/Pyrit/wiki/Home) for details. You will also need to have [Scapy](http://www.secdev.org/projects/scapy/) installed, which should come with your distribution or may be installed from source. Pyrit can use [SQLAlchemy](http://www.sqlalchemy.org/) to access various kinds of SQL-databases and you'll need to have it installed if you want to try that feature as explained below.
+This document will guide you through your first steps with Pyrit. **Before continuing, you should have Pyrit installed and working, which includes at least:** 
+* Pyrit (core CPU module)
+* Scapy
+* Optionally SQLAlchemy to use SQL storage, and any GPU module you may want to use.
+
+See [Installation](https://github.com/JPaulMora/Pyrit/wiki/Home) for details. Pyrit can use [SQLAlchemy](http://www.sqlalchemy.org/) to access various kinds of SQL-databases and you'll need to have it installed if you want to try that feature as explained below.
 
 You should also take a look at the [Reference Manual](https://github.com/JPaulMora/Pyrit/ReferenceManual) when new commands get introduced below; more information and details about the features a command provides are given there.
 
@@ -106,7 +111,7 @@ The new capture file _wpapsk-linksys\_stripped.dump.gz_ has a size of only a few
 
 # Working with Pyrit's database #
 
-As you may already know, guessing the password used in a WPA(2)-PSK key-negotiation is a computational-intensive task. During this process, more than 99.9% of the CPU-cycles have to be spent to compute what is known as the _Pairwise Master Key_, a 256-bit key derived from the ESSID and a password using the PBKDF2-HMAC-SHA1-algorithm. One of the major weaknesses of WPA(2)-PSK is that the _Pairwise Master Key_ has no elements that are unique to the moment of the key-negotiation between AccessPoint and Station. It is therefor possible to pre-compute the _Pairwise Master Key_ and store it for later use. In the moment of attacking a key-negotiation, we are left with the remaining 0.1% of what depends on session-unique data. It is therefore extremely valueable for an attacker to pre-compute large tables of _Pairwise Master Keys_ for common ESSIDs.
+As you may already know, guessing the password used in a WPA(2)-PSK key-negotiation is a computational-intensive task. During this process, more than 99.9% of the CPU-cycles have to be spent to compute what is known as the _Pairwise Master Key_, a 256-bit key derived from the ESSID and a password using the PBKDF2-HMAC-SHA1-algorithm. One of the major weaknesses of WPA(2)-PSK is that the _Pairwise Master Key_ has no elements that are unique to the moment of the key-negotiation between AccessPoint and Station. It is therefore possible to pre-compute the _Pairwise Master Key_ and store it for later use. In the moment of attacking a key-negotiation, we are left with the remaining 0.1% of what depends on session-unique data. It is therefore extremely valueable for an attacker to pre-compute large tables of _Pairwise Master Keys_ for common ESSIDs.
 
 This is where Pyrit's database kicks in. It can store ESSIDs, passwords and their corresponding _Pairwise Master Keys_, possibly growing to the size of hundrets of millions of entries. Starting with a fresh installation of Pyrit, your database will most probably be empty. Issue the following command to get an overview:
 ```
