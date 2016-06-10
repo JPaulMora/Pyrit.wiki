@@ -13,8 +13,9 @@ You can choose between OpenCL and CUDA if you have a compatible Nvidia-GPU; you 
 People with GPUs from ATI are supported through [AMD's OpenCL-implementation](http://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) and may find [this page](http://developer.amd.com/gpu/AMDAPPSDK/pages/DriverCompatibility.aspx) of interest; other possible OpenCL-platforms like [IBM's Cell B.E.](http://www-03.ibm.com/technology/cell/) (that powers the Playstation 3) should work but are untested at the moment.
 
 
-# Compiling from sources #
+## Compiling from sources (Releases or Git) ##
 
+# General Dependencies #
 Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for [Python](http://www.python.org)
 e.g. _python-devel_ (CentOS/Fedora) or _python-dev_   (Ubuntu/Debian) [OpenSSL](http://www.openssl.org/) e.g. _openssl-devel_ or _libssl-dev_ (you get which one) and [Zlib](http://zlib.net/) (e.g. _zlib-devel_). You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
 
@@ -36,7 +37,7 @@ cd Pyrit-X
 ```
 You may use an archive manager for easier unpacking. 
 
-Continue with the compiling as explained below.
+Assuming you have successfully installed dependencies listed above, continue with the compiling as explained below.
 
 ### Adventurous: Source-code from git ###
 
@@ -54,8 +55,13 @@ This will create a new directory called _'Pyrit'_ that holds all of Pyrit's late
 Switch to the main module's directory. We need to install some python dependencies first, for which we will use the `pip` command (you can use [anaconda](http://anaconda.org) too), we use Python's _distutils_ to compile and install the code:
 
 ```
-sudo pip install psycopg2 ##default
-conda install psycopg2    ##only if you have anaconda installed
+sudo pip install psycopg2             ##default, install to use SQL database access.
+conda install psycopg2                ##only if you have anaconda python installed.
+
+sudo pip install scapy                ##default, scapy is required for analize/attack functionality.
+sudo apt-get install python-scapy     ##If above command didn't work, in debian systems you can try this.
+
+conda install --channel https://conda.anaconda.org/pdrops scapy ##Again, only if you use anaconda.
 
 cd Pyrit                 ## Compile time!
 python setup.py clean
@@ -68,10 +74,10 @@ If everything went well and no errors are thrown at you, use _distutils_ again t
 sudo python setup.py install
 ```
 
-You can now execute 'pyrit' from your commandline; leave the source-code's directory before doing so to prevent Python from getting confused with module-lookups.
+You can now execute `pyrit` from your commandline; leave the source-code's directory before doing so to prevent Python from getting confused with module-lookups by executing `cd`.
 
 For instructions on how to install CUDA or OpenCL add-ons please refer to [this](https://github.com/JPaulMora/Pyrit/wiki/GPU-Acceleration) wiki page on the subject.
 
-# Using binary packages #
+## Using binary packages ##
 
-Binary packages are not directly supported, and don't provide the GPU acceleration modules. The [Pentoo-](http://www.pentoo.ch/), [Kali Linux](https://www.kali.org/) include Pyrit as pre-built packages, finally  [Ubuntu 14.04 LTS](http://www.ubuntu.com/) lets you `apt-get install pyrit`.
+Binary packages are not directly supported and don't provide the GPU acceleration modules, but provide an easy way of getting Pyrit into your system. The [Pentoo-](http://www.pentoo.ch/), [Kali Linux 1/2](https://www.kali.org/) include Pyrit as pre-built packages, finally  [Ubuntu 14.04 LTS](http://www.ubuntu.com/) lets you `apt-get install pyrit`.
