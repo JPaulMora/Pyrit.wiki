@@ -13,11 +13,15 @@ You can choose between OpenCL and CUDA if you have a compatible Nvidia-GPU; you 
 People with GPUs from ATI are supported through [AMD's OpenCL-implementation](http://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) and may find [this page](http://developer.amd.com/gpu/AMDAPPSDK/pages/DriverCompatibility.aspx) of interest; other possible OpenCL-platforms like [IBM's Cell B.E.](http://www-03.ibm.com/technology/cell/) (that powers the Playstation 3) should work but are untested at the moment.
 
 
-## Compiling from sources (Releases or Git) ##
+# Compiling from sources (Releases or Git) #
 
-# General Dependencies #
-Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for [Python](http://www.python.org)
-e.g. _python-devel_ (CentOS/Fedora) or _python-dev_   (Ubuntu/Debian) [OpenSSL](http://www.openssl.org/) e.g. _openssl-devel_ or _libssl-dev_ (you get which one) and [Zlib](http://zlib.net/) (e.g. _zlib-devel_). You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
+## General Dependencies ##
+Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for:
+* [Python](http://www.python.org) e.g. _python-devel_ (CentOS/Fedora) or _python-dev_   (Ubuntu/Debian) 
+* [OpenSSL](http://www.openssl.org/) e.g. _openssl-devel_ or _libssl-dev_ (you get which one) and 
+* [Zlib](http://zlib.net/) (e.g. _zlib-devel_). 
+
+You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
 
 From time to time Pyrit get's packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Latest Release](https://github.com/JPaulMora/Pyrit/releases).
 
