@@ -37,9 +37,9 @@ OpenCL is currently supported by Nvidia (_GeForce_ GPUs), AMD (_ATI Radeon_ GPUs
 
 Please see the drivers' installation instruction for how to get everything up and running. The SDKs usually include simple demos and examples. First try to get those demos working and you'll most probably have no problems installing CPyrit-OpenCL.
 
-Switch to the directory holding CPyrit-OpenCL's source-code and compile and install it just like you did with Pyrit:
+Switch to the directory holding CPyrit-OpenCL's source-code inside Pyrit's repository and compile it just like you did with Pyrit:
 ```
-cd cpyrit-opencl
+cd /modules/cpyrit_opencl/
 python setup.py build
 sudo python setup.py install
 ```
