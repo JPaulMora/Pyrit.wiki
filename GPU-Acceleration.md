@@ -13,10 +13,10 @@ Another cool feature added to the config file is that if `limit_ncpus` is set to
 
 Get yourself a copy of the CUDA-**Toolkit** from http://www.nvidia.com/object/cuda_get.html. You need to modify either _$PATH_ and _ldconfig_ or setup.py if you choose not to install the Toolkit into either '/usr/local/cuda' or '/opt/cuda' so CPyrit-CUDA's installation routine can find Nvidia's compiler 'nvcc'. You also need to have Nvidia's proprietary hardware-drivers installed in the way that fits your OS.
 
-Switch to the directory holding CPyrit-CUDA's source-code and compile and install it just like you did with Pyrit:
+Switch to the directory holding CPyrit-CUDA's source-code inside Pyrit's repository and compile it just like you did with Pyrit:
 
 ```
-cd cpyrit-cuda
+cd /modules/cpyrit-cuda/
 python setup.py build
 sudo python setup.py install
 ```
