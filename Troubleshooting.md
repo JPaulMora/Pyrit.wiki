@@ -1,3 +1,18 @@
+### OSX/macOS libcrypto not being found ###
+
+The error looks something like this:
+````
+ImportError:(/path/to/_cpyrit_cpu.so,2): Library not loaded: libcrypto.1.0.0.dylib
+  Referenced from: /path/to/_cpyrit_cpu.so
+  Reason: image not found
+````
+If thats the case for you, thats because Apple dropped OpenSSL since OS X 10.7 and replaced it with their own libraries, to fix this you need to run the commands below (I assume you already installed brew):
+
+```
+brew install openssl                                                        #Downloads the required files.
+sudo ln /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib     #Puts the files in place.
+```
+
 ### GPU performance is reduced on system with Hyper Threading ###
 
 NVidia/ATI GPU driver requires at least one real core per GPU for efficient work. With HT enabled, the driver needs to fight for CPU cycles with CPU computing core. This leads to GPU starvation and decreased performance. The problem can be solved by reducing number of running CPU-cores: Open '.pyrit/config' and set 'limit\_ncpus' to the number of physical CPU-cores.
