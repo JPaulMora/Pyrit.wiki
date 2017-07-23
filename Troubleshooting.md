@@ -13,6 +13,12 @@ brew install openssl                                                        #Dow
 sudo ln /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib     #Puts the files in place.
 ```
 
+Alternatively, you can set `LDFLAGS` and `CPPFLAGS` as recommended in the Homebrew openssl documentation (`brew info openssl`):
+
+```shell_session
+$ LDFLAGS=-L/usr/local/opt/openssl/lib CPPFLAGS=-I/usr/local/opt/openssl/include pip install .
+```
+
 ### GPU performance is reduced on system with Hyper Threading ###
 
 NVidia/ATI GPU driver requires at least one real core per GPU for efficient work. With HT enabled, the driver needs to fight for CPU cycles with CPU computing core. This leads to GPU starvation and decreased performance. The problem can be solved by reducing number of running CPU-cores: Open '.pyrit/config' and set 'limit\_ncpus' to the number of physical CPU-cores.
