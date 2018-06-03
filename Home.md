@@ -90,23 +90,23 @@ Binary packages are not directly supported and don't provide the GPU acceleratio
 
 This assumes FULL fresh install of kali on a 64bit system. However you can SKIP down to the updates if you already have a fresh install
 
-cd ~/Downloads
+`cd ~/Downloads`
 
-wget http://cdimage.kali.org/kali-2018.2/kali-linux-2018.2-amd64.iso
+`wget http://cdimage.kali.org/kali-2018.2/kali-linux-2018.2-amd64.iso`
 
 #Start with a USB key NOT plugged in
 
-lsblk
+`lsblk`
 
 - Record the /dev/sdX locations
 
 - Plug in USB you plan on using
 
-lsblk
+`lsblk`
 
 - You will notice a change. The new one is your device you'll be using for this next command.
 
-dd if=~/Downloads/kali-linux-2018.2-amd64.iso of=/dev/sdX  then press enter. X represents the letter of YOUR device. 
+`dd if=~/Downloads/kali-linux-2018.2-amd64.iso of=/dev/sdX`  then press enter. X represents the letter of YOUR device. 
 
 This "burns" the ISO to your device.
 
@@ -116,47 +116,49 @@ Reboot when done, and select from the boot menu your device, and either select p
 
 The first thing I like to do is go into Show applications, then Settings, then select the Power tab and turn off suspend after XX minutes. Its rather annoying to run an upgrade or a lengthy process and have your system suspend automatically for you ;) 
 
-apt-get update -y && apt-get upgrade -y && apt-get dist-upgrade -y
+`apt-get update -y && apt-get upgrade -y && apt-get dist-upgrade -y`
+
 REBOOT
-apt-get install linux-headers-$(uname -r) -y
+
+`apt-get install linux-headers-$(uname -r) -y`
 
 If installing headers fails, you probably didn't dist-upgrade. go back and run the updates again.
 
-apt-get install nvidia-kernel-dkms -y
+`apt-get install nvidia-kernel-dkms -y`
 
 You'll possibly be prompted to answer some things. Just say yes or OK to everything. 
 
-apt-get install nvidia-xconfig -y
-nvidia-xconfig - save
+`apt-get install nvidia-xconfig -y`
+`nvidia-xconfig - save`
 REBOOT
 
-apt-get install mesa-utils -y
+`apt-get install mesa-utils -y`
 
-glxinfo | grep -i "direct rendering"
+`glxinfo | grep -i "direct rendering"`
 
 should say yes. 
 
-lsmod | grep nvidia 
+`lsmod | grep nvidia `
 
 make sure it says a bunch of nvidia stuff so you know its loaded
 
 **IMPORTANT**
 
-lsmod | grep nouveau
+`lsmod | grep nouveau`
 
 this MUST return nothing. blank. 
 
-apt-get install nvidia-cuda-toolkit nvidia-opencl-icd
+`apt-get install nvidia-cuda-toolkit nvidia-opencl-icd`
 
-apt-get install libssl-dev libz-dev libpcap-dev
+`apt-get install libssl-dev libz-dev libpcap-dev`
 
 This Assumes you are using ~/Downloads as your area for working.
 
-cd ~/Downloads/ && git clone https://github.com/JPaulMora/Pyrit.git && cd Pyrit && python setup.py build
+`cd ~/Downloads/ && git clone https://github.com/JPaulMora/Pyrit.git && cd Pyrit && python setup.py build`
 
 should return NO errors, so run:
 
-gedit ~/Downloads/Pyrit/modules/cpyrit_opencl/_cpyrit_opencl.c
+`gedit ~/Downloads/Pyrit/modules/cpyrit_opencl/_cpyrit_opencl.c`
 
 Scroll down to the #includes section and above the other include entries put these two lines
 
@@ -167,25 +169,25 @@ save file and quit
 
 The reason for this is clCreateCommandQueue is depreciated OpenCL2.0 and above and you must do this to successfully build or you will error out. 
 
-cd ~/Downloads/Pyrit/modules/cpyrit_opencl
+`cd ~/Downloads/Pyrit/modules/cpyrit_opencl`
 
-python setup.py build
+`python setup.py build`
 
 No errors ?
 
-python setup.py install
+`python setup.py install`
 
 Ok great, now do this
 
-gedit ~/.pyrit/config
+`gedit ~/.pyrit/config`
 
 find use_OpenCL = false and change it to true. thats it save and exit
 
-pyrit list_cores
+`pyrit list_cores`
 
-you should see your device(s) 
+you should see your device(s)  
 
-run pyrit benchmark
+`pyrit benchmark`
 
 if no errors you are done. 
 Enjoy!
