@@ -160,8 +160,9 @@ should return NO errors, so run:
 
 Scroll down to the #includes section and above the other include entries put these two lines
 
-`#define CL_USE_DEPRECATED_OPENCL_1_2_APIS`
-`#include <CL/cl.h>`
+> #define CL_USE_DEPRECATED_OPENCL_1_2_APIS
+
+> #include <CL/cl.h>
 
 save file and quit
 
