@@ -128,13 +128,11 @@ If installing headers fails, you probably didn't dist-upgrade. go back and run t
 
 You'll possibly be prompted to answer some things. Just say yes or OK to everything. 
 
-`apt-get install nvidia-xconfig -y`
-`nvidia-xconfig - save`
+`apt-get install nvidia-xconfig -y && nvidia-xconfig`
+
 REBOOT
 
-`apt-get install mesa-utils -y`
-
-`glxinfo | grep -i "direct rendering"`
+`apt-get install mesa-utils -y && glxinfo | grep -i "direct rendering"`
 
 should say yes. 
 
