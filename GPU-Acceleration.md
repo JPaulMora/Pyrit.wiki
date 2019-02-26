@@ -39,7 +39,7 @@ Please see the drivers' installation instruction for how to get everything up an
 
 Switch to the directory holding CPyrit-OpenCL's source-code inside Pyrit's repository and compile it just like you did with Pyrit:
 ```
-cd /modules/cpyrit_opencl/
+cd modules/cpyrit_opencl/
 python setup.py build
 sudo python setup.py install
 ```
