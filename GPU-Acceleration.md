@@ -16,7 +16,7 @@ Get yourself a copy of the CUDA-**Toolkit** from http://www.nvidia.com/object/cu
 Switch to the directory holding CPyrit-CUDA's source-code inside Pyrit's repository and compile it just like you did with Pyrit:
 
 ```
-cd modules/cpyrit-cuda/
+cd modules/cpyrit_cuda/
 python setup.py build
 sudo python setup.py install
 ```
