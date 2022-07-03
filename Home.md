@@ -17,7 +17,7 @@ People with GPUs from ATI are supported through [AMD's OpenCL-implementation](ht
 
 ## General Dependencies ##
 Compiling from source-code is the preferred way of getting Pyrit onto your system. Linux users running a binary distribution may need to install the development packages for:
-* [Python](http://www.python.org) e.g. _python-devel_ (CentOS/Fedora) or _python-dev_   (Ubuntu/Debian) 
+* [Python2](http://www.python.org) e.g. _python-devel_ (CentOS/Fedora) or _python2-dev_   (Ubuntu/Debian) 
 * [OpenSSL](http://www.openssl.org/) e.g. _openssl-devel_ or _libssl-dev_ (you get which one) and 
 * [Zlib](http://zlib.net/) (e.g. _zlib-devel_ or _zlib1g-dev_). 
 
