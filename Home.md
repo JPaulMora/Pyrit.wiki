@@ -60,6 +60,7 @@ Switch to the main module's directory. We need to install some python dependenci
 
 ```
 sudo pip install psycopg2             ##default, install to use SQL database access.
+sudo pip install psycopg2-binary      ## if you do not have postggress
 conda install psycopg2                ##only if you have anaconda python installed.
 sudo pip install scapy                ##default, scapy is required for analize/attack functionality.
 sudo apt-get install python-scapy     ##If above command didn't work, in debian systems you can try this.
