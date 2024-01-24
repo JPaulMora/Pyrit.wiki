@@ -23,7 +23,7 @@ Compiling from source-code is the preferred way of getting Pyrit onto your syste
 
 You also need a C-compiler like _gcc_. Users of MacOS probably only need to have [XCode](http://developer.apple.com/TOOLS/Xcode/) installed.
 
-From time to time Pyrit get's packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Latest Release](https://github.com/JPaulMora/Pyrit/releases).
+From time to time Pyrit gets packed into (hopefully) stable packages. In general you should download, compile and install these source-code packages from the [Latest Release](https://github.com/JPaulMora/Pyrit/releases).
 
 The more adventurous among you may instead want to try the latest source-code in Pyrit's repository. The code in [The Main page](https://github.com/JPaulMora/Pyrit/) may include more features and provide better performance but also may cause random problems or even not compile at all. Use the fixed packages when in doubt.
 
